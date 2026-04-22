@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Per Te, Giada ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #001a4d 0%, #003d99 25%, #0066cc 50%, #0099ff 75%, #00ccff 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Particelle che cadono */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 20s infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Container principale */
+        .container {
+            max-width: 800px;
+            padding: 40px;
+            background: rgba(0, 20, 77, 0.7);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 153, 255, 0.3);
+            text-align: center;
+            animation: slideIn 1s ease-out;
+            position: relative;
+            z-index: 10;
+            border: 2px solid rgba(0, 204, 255, 0.3);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Titolo principale */
+        h1 {
+            color: #00ccff;
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(0, 204, 255, 0.5);
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(0, 204, 255, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 40px rgba(0, 204, 255, 0.8);
+            }
+        }
+
+        /* Cuore pulsante */
+        .heart {
+            display: inline-block;
+            color: #ff6b9d;
+            font-size: 2em;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.2);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        /* Messaggio d'amore */
+        .love-message {
+            color: #ffffff;
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin: 30px 0;
+            animation: fadeInUp 1.5s ease-out 0.5s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sezione canzoni */
+        .music-section {
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(0, 102, 204, 0.2);
+            border-radius: 15px;
+            border: 2px solid rgba(0, 204, 255, 0.2);
+            animation: fadeInUp 1.5s ease-out 1s both;
+        }
+
+        .music-section h2 {
+            color: #00ffff;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .lyrics {
+            color: #b3e5ff;
+            font-size: 1.1em;
+            font-style: italic;
+            line-height: 1.8;
+            margin: 15px 0;
+        }
+
+        .lyrics::before {
+            content: "🎵 ";
+        }
+
+        .lyrics::after {
+            content: " 🎵";
+        }
+
+        /* Pulsanti interattivi */
+        .button-group {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.5s ease-out 1.5s both;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #00ccff, #0099ff);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 153, 255, 0.4);
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(0, 204, 255, 0.6);
+            background: linear-gradient(135deg, #0099ff, #0066cc);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        /* Effetti interattivi */
+        .interactive-text {
+            display: inline-block;
+            color: #ffb3d9;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .interactive-text:hover {
+            color: #ff6b9d;
+            transform: scale(1.1);
+            text-shadow: 0 0 10px rgba(255, 107, 157, 0.7);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 30px;
+            color: #0099ff;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        /* Effetto click */
+        .click-effect {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2em;
+            animation: popUp 0.6s ease-out;
+        }
+
+        @keyframes popUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.5);
+            }
+        }
+
+        /* Stelle scintillanti */
+        .star {
+            position: fixed;
+            color: #ffff99;
+            font-size: 1.5em;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <h1>Ti Amo, <span class="interactive-text" onclick="createHearts()">Giada</span> <span class="heart">❤️</span></h1>
+        
+        <div class="love-message">
+            <p>Con ogni battito del mio cuore penso a te.</p>
+            <p>Sei la mia gioia, la mia ispirazione, il mio tutto.</p>
+            <p>Voglio stare con te, oggi, domani e per sempre.</p>
+        </div>
+
+        <div class="music-section">
+            <h2>🎶 La Nostra Canzone 🎶</h2>
+            <p style="color: #00ffff; margin-bottom: 15px;">Ispirata da "Baby" di Justin Bieber</p>
+            <div class="lyrics">
+                "You know you love me, I know you care..."
+            </div>
+            <div class="lyrics">
+                Proprio come in quella canzone, tu sei l'amore della mia vita.
+            </div>
+            <div class="lyrics">
+                Ogni momento con te è magico e indimenticabile.
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button onclick="playMusic()">🎵 Riproduci Musica</button>
+            <button onclick="toggleLights()">💡 Cambia Colori</button>
+            <button onclick="createConfetti()">✨ Celebra</button>
+            <button onclick="sendLove()">💌 Invia Amore</button>
+        </div>
+
+        <div class="footer">
+            <p>Fatto con amore per te, Giada ❤️</p>
+            <p>Clicca ovunque per vedere l'effetto magico ✨</p>
+        </div>
+    </div>
+
+    <script>
+        // Crea particelle che cadono
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Crea stelle scintillanti
+        function createStars() {
+            for (let i = 0; i < 20; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.textContent = '⭐';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                document.body.appendChild(star);
+            }
+        }
+
+        // Effetto cuori che cadono
+        function createHearts() {
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.textContent = '❤️';
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '-50px';
+                heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                heart.style.opacity = '1';
+                heart.style.pointerEvents = 'none';
+                heart.style.animation = 'float ' + (Math.random() * 5 + 5) + 's ease-out forwards';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }
+            playSound();
+        }
+
+        // Effetto coriandoli
+        function createConfetti() {
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.textContent = ['✨', '💖', '🎉', '⭐', '💫'][Math.floor(Math.random() * 5)];
+                confetti.style.position = 'fixed';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-50px';
+                confetti.style.fontSize = (Math.random() * 25 + 15) + 'px';
+                confetti.style.opacity = '1';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.animation = 'float ' + (Math.random() * 4 + 4) + 's ease-out forwards, spin ' + (Math.random() * 3 + 2) + 's linear infinite';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 4000);
+            }
+            playSound('success');
+            showMessage('Celebrazione! 🎉');
+        }
+
+        // Effetto click con emoji casuali
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('button') || e.target.closest('.container')) return;
+            
+            const effects = ['✨', '💖', '💫', '⭐', '🌟', '💝'];
+            const effect = document.createElement('div');
+            effect.className = 'click-effect';
+            effect.textContent = effects[Math.floor(Math.random() * effects.length)];
+            effect.style.left = e.clientX + 'px';
+            effect.style.top = e.clientY + 'px';
+            document.body.appendChild(effect);
+            playSound('click');
+            setTimeout(() => effect.remove(), 600);
+        });
+
+        // Funzione per riprodurre musica (usando Web Audio API)
+        function playMusic() {
+            showMessage('🎵 Musica romantica attivata!');
+            playSound('music');
+        }
+
+        // Cambia i colori dello sfondo
+        function toggleLights() {
+            const container = document.querySelector('.container');
+            const themes = [
+                { bg: 'linear-gradient(135deg, #001a4d 0%, #003d99 25%, #0066cc 50%, #0099ff 75%, #00ccff 100%)', name: 'Blu Notte' },
+                { bg: 'linear-gradient(135deg, #1a0033 0%, #330066 25%, #6600cc 50%, #9933ff 75%, #cc66ff 100%)', name: 'Viola Magico' },
+                { bg: 'linear-gradient(135deg, #001a1a 0%, #006666 25%, #00cccc 50%, #66ffff 75%, #99ffff 100%)', name: 'Turchese' },
+                { bg: 'linear-gradient(135deg, #000011 0%, #001a33 25%, #0033ff 50%, #0099ff 75%, #00ffff 100%)', name: 'Cielo Notturno' }
+            ];
+            
+            const randomTheme = themes[Math.floor(Math.random() * themes.length)];
+            document.body.style.background = randomTheme.bg;
+            document.body.style.backgroundSize = '400% 400%';
+            showMessage('💡 ' + randomTheme.name);
+            playSound('change');
+        }
+
+        // Invia amore
+        function sendLove() {
+            createHearts();
+            showMessage('💌 L\'amore è stato inviato!');
+        }
+
+        // Funzione per mostrare messaggi
+        function showMessage(message) {
+            const msg = document.createElement('div');
+            msg.textContent = message;
+            msg.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(0, 204, 255, 0.9);
+                color: white;
+                padding: 15px 30px;
+                border-radius: 50px;
+                font-weight: bold;
+                z-index: 1000;
+                animation: slideDown 0.5s ease-out;
+                box-shadow: 0 4px 15px rgba(0, 153, 255, 0.4);
+            `;
+            document.body.appendChild(msg);
+            
+            setTimeout(() => {
+                msg.style.animation = 'slideUp 0.5s ease-out forwards';
+                setTimeout(() => msg.remove(), 500);
+            }, 2500);
+        }
+
+        // Funzioni audio con Web Audio API
+        function playSound(type = 'default') {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                switch(type) {
+                    case 'click':
+                        oscillator.frequency.value = 800;
+                        gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+                        oscillator.start(audioContext.currentTime);
+                        oscillator.stop(audioContext.currentTime + 0.1);
+                        break;
+                    case 'success':
+                        for (let i = 0; i < 3; i++) {
+                            oscillator.frequency.setValueAtTime(600 + i * 200, audioContext.currentTime + i * 0.1);
+                            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime + i * 0.1);
+                            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + (i + 1) * 0.1);
+                        }
+                        oscillator.start(audioContext.currentTime);
+                        oscillator.stop(audioContext.currentTime + 0.3);
+                        break;
+                    case 'music':
+                        oscillator.frequency.value = 440;
+                        gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+                        oscillator.start(audioContext.currentTime);
+                        oscillator.stop(audioContext.currentTime + 1);
+                        break;
+                    case 'change':
+                        oscillator.frequency.value = 600;
+                        gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                        oscillator.start(audioContext.currentTime);
+                        oscillator.stop(audioContext.currentTime + 0.3);
+                        break;
+                }
+            } catch(e) {
+                console.log('Audio non disponibile');
+            }
+        }
+
+        // Aggiungi keyframe per spin animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideDown {
+                from {
+                    opacity: 0;
+                    transform: translateX(-50%) translateY(-20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(-50%) translateY(0);
+                }
+            }
+            @keyframes slideUp {
+                from {
+                    opacity: 1;
+                    transform: translateX(-50%) translateY(0);
+                }
+                to {
+                    opacity: 0;
+                    transform: translateX(-50%) translateY(-20px);
+                }
+            }
+            @keyframes spin {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Inizializza al caricamento
+        window.addEventListener('load', function() {
+            createParticles();
+            createStars();
+            showMessage('Benvenuta, Giada! 💖');
+        });
+    </script>
+</body>
+</html>
